@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <RootNamespace>GrpcPollyResilience.Catalog</RootNamespace>
+    <AssemblyName>GrpcPollyResilience.Catalog</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Grpc.AspNetCore" Version="2.66.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GrpcPollyResilience.Contracts\GrpcPollyResilience.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

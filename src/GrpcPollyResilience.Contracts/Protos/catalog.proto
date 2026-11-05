@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+option csharp_namespace = "GrpcPollyResilience.Contracts";
+
+package catalog;
+
+// CatalogService — salt okuma ve stok rezervasyonu.
+// Metadata: x-request-id, x-correlation-id, x-fault-mode, x-fault-delay-ms, x-fault-fail-count
+service CatalogService {
+  // Salt okuma — Polly retry uygundur.
+  rpc GetProduct (GetProductRequest) returns (Product);
+  rpc ListProducts (ListProductsRequest) returns (ListProductsResponse);
+
+  // Durum değiştiren işlem — kör retry yok; x-request-id ile idempotency zorunlu.
+  rpc ReserveStock (ReserveStockRequest) returns (ReserveStockResponse);
+}
+
+message GetProductRequest {
+  string product_id = 1;
+}
+
+message ListProductsRequest {
+}
+
+message Product {
+  string product_id = 1;
+  string name = 2;
+  int32 stock = 3;
+  double unit_price = 4;
+}
+
+message ListProductsResponse {
+  repeated Product products = 1;
+}
+
+message ReserveStockRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+  // İstemci x-request-id metadata ile de göndermelidir; alan yedek kimliktir.
+  string request_id = 3;
+}
+
+message ReserveStockResponse {
+  bool success = 1;
+  string reservation_id = 2;
+  string message = 3;
+  bool replayed = 4;
+}
