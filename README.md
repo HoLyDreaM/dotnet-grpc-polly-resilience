@@ -1,4 +1,4 @@
-İlgili makale: [gRPC Polly Dayanıklılık Mimarisi: .NET 8 ile 6 Kritik Adım](https://www.mehmet-ozdemir.com.tr/grpc-polly-dayaniklilik-mimarisi-net-8/)
+İlgili makale: [gRPC Polly Dayanıklılık Mimarisi: .NET 8 ile 6 Kritik Adım](https://www.mehmet-ozdemir.com.tr/net-8-ile-dayanikli-mikroservis-iletisimi-grpc-resiliencepolly-uygulamasi/)
 
 # gRPC Polly Dayanıklılık Mimarisi (.NET 8)
 
